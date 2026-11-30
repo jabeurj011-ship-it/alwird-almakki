@@ -1,5 +1,5 @@
-const CACHE_NAME = 'alwird-almakki-v3';
-const ASSETS = [
+const CACHE_NAME = 'alwird-almakki-pwa-v4';
+const CORE_ASSETS = [
   './',
   './index.html',
   './style.css',
@@ -7,15 +7,15 @@ const ASSETS = [
   './manifest.json'
 ];
 
-self.addEventListener('install', (e) => {
+self.addEventListener('install', (event) => {
   self.skipWaiting();
-  e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
   );
 });
 
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
         keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
@@ -24,20 +24,37 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-self.addEventListener('fetch', (e) => {
-  e.respondWith(
-    caches.match(e.request).then((cached) => {
-      return cached || fetch(e.request);
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+
+  // تخزين الخطوط وطلبات القرآن والتفسير تلقائياً للعمل بدون إنترنت
+  event.respondWith(
+    caches.match(event.request).then((cachedResponse) => {
+      if (cachedResponse) return cachedResponse;
+
+      return fetch(event.request).then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          const responseClone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, responseClone);
+          });
+        }
+        return networkResponse;
+      }).catch(() => {
+        if (event.request.mode === 'navigate') {
+          return caches.match('./index.html');
+        }
+      });
     })
   );
 });
 
-self.addEventListener('notificationclick', (e) => {
-  e.notification.close();
-  e.waitUntil(
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
       if (clientList.length > 0) return clientList[0].focus();
-      return clients.openWindow('./');
+      return clients.openWindow('./index.html');
     })
   );
 });

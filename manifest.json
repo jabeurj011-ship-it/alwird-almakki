@@ -1,17 +1,27 @@
 {
-  "name": "الوِرْدُ المَكِّي — ختمتك وسورة البقرة على رأس كل ساعة",
+  "name": "الوِرْدُ المَكِّي — ختمتك على رأس كل ساعة",
   "short_name": "الوِرْدُ المَكِّي",
-  "description": "تطبيق فاخر لتنظيم الختمة القرآنية ووِرد سورة البقرة اليومي على رأس كل ساعة مع التفسير الميسر ووضعية كبار السن.",
+  "description": "تطبيق قرآني لمتابعة الختمة اليومية وسورة البقرة على رأس كل ساعة مع التفسير الميسر",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f4eb",
-  "theme_color": "#0b3b28",
   "orientation": "portrait",
+  "background_color": "#14452f",
+  "theme_color": "#14452f",
+  "dir": "rtl",
+  "lang": "ar",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/4358/4358665.png",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%2314452f'/%3E%3Crect x='14' y='14' width='164' height='164' rx='32' fill='none' stroke='%23d4af37' stroke-width='5'/%3E%3Ctext x='96' y='118' font-family='serif' font-size='88' font-weight='bold' fill='%23f7e4a3' text-anchor='middle'%3E%D9%88%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%2314452f'/%3E%3Crect x='32' y='32' width='448' height='448' rx='86' fill='none' stroke='%23d4af37' stroke-width='12'/%3E%3Ctext x='256' y='310' font-family='serif' font-size='230' font-weight='bold' fill='%23f7e4a3' text-anchor='middle'%3E%D9%88%3C/text%3E%3C/svg%3E",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
