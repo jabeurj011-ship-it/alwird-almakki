@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>الوِرْدُ المَكِّي — ختمتك وسورة البقرة على رأس كل ساعة</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b3b28" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-title">
+      <h1>الوِرْدُ المَكِّي</h1>
+      <p style="font-size: 0.78rem; color: #e6d39a; margin-top: 2px;">ختمتك وسورة البقرة على رأس كل ساعة</p>
+      <span id="liveClock" class="live-clock">00:00</span>
+    </div>
+    <div class="header-actions">
+      <button id="btnTestAlarm" class="icon-btn" title="اختبار التنبيه">🔔</button>
+      <button id="btnFontInc" class="icon-btn" title="تكبير الخط">ع+</button>
+      <button id="btnFontDec" class="icon-btn" title="تصغير الخط">ع-</button>
+      <button id="btnTheme" class="icon-btn" title="الوضع الليلي">🌙</button>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- 1. تبويب الختمة المجدولة -->
+    <section id="tab-khatma" class="tab-content active">
+      <div class="card setup-card">
+        <h2>إعداد الختمة بالساعة</h2>
+        <div class="form-row">
+          <label for="khatmaDays">مدة الختمة:</label>
+          <select id="khatmaDays">
+            <option value="15">15 يوماً (جزءان يومياً / 32 ثمناً)</option>
+            <option value="30" selected>30 يوماً (جزء يومياً / 16 ثمناً)</option>
+            <option value="60">60 يوماً (نصف جزء يومياً / 8 أثمان)</option>
+          </select>
+        </div>
+        <div class="form-row time-grid">
+          <div>
+            <label for="wakeTime">الاستيقاظ:</label>
+            <select id="wakeTime"></select>
+          </div>
+          <div>
+            <label for="sleepTime">النوم:</label>
+            <select id="sleepTime"></select>
+          </div>
+        </div>
+        <button id="btnSaveKhatma" class="primary-btn">تفعيل خطة الختمة</button>
+      </div>
+
+      <div class="card wird-card" id="khatmaWirdCard">
+        <div class="wird-header">
+          <span class="badge" id="khatmaQuotaBadge">الحصة: 2 ثمن / ساعة</span>
+          <span class="progress-text" id="khatmaProgressText">0 / 480 ثمناً</span>
+        </div>
+        <div class="progress-bar"><div id="khatmaProgressBar" class="fill"></div></div>
+
+        <button type="button" class="senior-open-btn" data-source="khatma">
+          📖 قراءة الوِرْد بملء الشاشة (خط كبير)
+        </button>
+
+        <p class="hint-text">💡 اضغط على أي آية لعرض التفسير الميسر.</p>
+        <div id="khatmaAyahsContainer" class="quran-reader-box"></div>
+        <button id="btnCompleteKhatmaWird" class="success-btn">✓ أتممت وِرْد هذه الساعة</button>
+      </div>
+    </section>
+
+    <!-- 2. تبويب ورد سورة البقرة -->
+    <section id="tab-baqarah" class="tab-content">
+      <div class="card setup-card">
+        <h2>وِرْد سورة البقرة اليومي (286 آية)</h2>
+        <div class="form-row">
+          <label for="baqarahSplit">طريقة التقسيم:</label>
+          <select id="baqarahSplit">
+            <option value="auto">توزيع تلقائي على ساعات الاستيقاظ</option>
+            <option value="fixed">تحديد عدد آيات ثابت كل ساعة</option>
+          </select>
+        </div>
+        <div class="form-row hidden" id="baqarahFixedRow">
+          <label for="baqarahFixedCount">عدد الآيات في كل ساعة:</label>
+          <input type="number" id="baqarahFixedCount" min="5" max="100" value="20" />
+        </div>
+        <button id="btnSaveBaqarah" class="primary-btn">تفعيل وِرْد البقرة</button>
+      </div>
+
+      <div class="card wird-card">
+        <div class="wird-header">
+          <span class="badge" id="baqarahQuotaBadge">الحصة: 21 آية / ساعة</span>
+          <span class="progress-text" id="baqarahProgressText">0 / 286 آية</span>
+        </div>
+        <div class="progress-bar"><div id="baqarahProgressBar" class="fill"></div></div>
+
+        <button type="button" class="senior-open-btn" data-source="baqarah">
+          📖 قراءة وِرْد البقرة بملء الشاشة (خط كبير)
+        </button>
+
+        <p class="hint-text">💡 اضغط على أي آية لعرض التفسير الميسر.</p>
+        <div id="baqarahAyahsContainer" class="quran-reader-box"></div>
+        <button id="btnCompleteBaqarahWird" class="success-btn">✓ أتممت حصة البقرة</button>
+      </div>
+    </section>
+
+    <!-- 3. تبويب المصحف الحر -->
+    <section id="tab-mushaf" class="tab-content">
+      <div class="card">
+        <h2>المصحف الشريف والتفسير الميسر</h2>
+        <div class="form-row">
+          <select id="surahSelect"></select>
+        </div>
+        <div id="mushafAyahsContainer" class="quran-reader-box full-mushaf"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة القراءة العائمة بملء الشاشة لكبار السن -->
+  <div id="seniorWirdModal" class="senior-modal hidden">
+    <div class="senior-modal-header">
+      <div class="senior-title-group">
+        <h3 id="seniorModalTitle">الوِرْدُ المَكِّي</h3>
+        <span id="seniorModalBadge" class="senior-badge">الحصة الحالية</span>
+      </div>
+      <div class="senior-controls">
+        <button id="btnSeniorFontInc" class="senior-ctrl-btn" title="تكبير الخط">ع+</button>
+        <button id="btnSeniorFontDec" class="senior-ctrl-btn" title="تصغير الخط">ع-</button>
+        <button id="btnCloseSeniorModal" class="senior-close-btn" title="إغلاق">✕</button>
+      </div>
+    </div>
+
+    <div id="seniorModalBody" class="senior-modal-body"></div>
+
+    <div class="senior-modal-footer">
+      <button id="btnSeniorComplete" class="senior-complete-btn">
+        ✓ أتممت قراءة هذا الوِرْد
+      </button>
+    </div>
+  </div>
+
+  <!-- نافذة التفسير الميسر -->
+  <div id="tafsirModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="tafsirTitle">التفسير الميسر</h3>
+        <button id="btnCloseTafsir" class="close-btn">✕</button>
+      </div>
+      <p id="tafsirAyahText" class="tafsir-quote"></p>
+      <div id="tafsirBody" class="tafsir-explanation"></div>
+    </div>
+  </div>
+
+  <!-- نافذة تنبيه رأس الساعة -->
+  <div id="alarmModal" class="modal hidden">
+    <div class="modal-content alarm-box">
+      <div class="alarm-icon">🕌</div>
+      <h2>حان الآن موعد الوِرْد المَكِّي</h2>
+      <p id="alarmMessage">حافظ على وِردك القرآني لهذه الساعة.</p>
+      <button id="btnOpenSeniorFromAlarm" class="primary-btn">📖 فتح الوِرْد بملء الشاشة</button>
+      <button id="btnDismissAlarm" class="secondary-btn">إغلاق التنبيه</button>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-target="tab-khatma">
+      <span>⏳</span>
+      <small>الختمة</small>
+    </button>
+    <button class="nav-btn" data-target="tab-baqarah">
+      <span>🌿</span>
+      <small>سورة البقرة</small>
+    </button>
+    <button class="nav-btn" data-target="tab-mushaf">
+      <span>📖</span>
+      <small>المصحف الحر</small>
+    </button>
+  </nav>
+
+  <script src="config.js"></script>
+  <script src="quran_data.js"></script>
+  <script src="tafsir.js"></script>
+  <script src="khatma.js"></script>
+  <script src="baqarah.js"></script>
+  <script src="mushaf_reader.js"></script>
+  <script src="alarm.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
