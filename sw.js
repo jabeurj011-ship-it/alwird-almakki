@@ -1,15 +1,8 @@
-const CACHE_NAME = 'alwird-almakki-v2';
+const CACHE_NAME = 'alwird-almakki-v3';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
-  './config.js',
-  './quran_data.js',
-  './tafsir.js',
-  './khatma.js',
-  './baqarah.js',
-  './mushaf_reader.js',
-  './alarm.js',
   './app.js',
   './manifest.json'
 ];
@@ -35,6 +28,16 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     caches.match(e.request).then((cached) => {
       return cached || fetch(e.request);
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      if (clientList.length > 0) return clientList[0].focus();
+      return clients.openWindow('./');
     })
   );
 });
