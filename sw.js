@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alwird-almakki-v1';
+const CACHE_NAME = 'alwird-almakki-v2';
 const ASSETS = [
   './',
   './index.html',
